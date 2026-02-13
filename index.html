@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Менталитет победителя | Системное развитие</title>
+    <!-- Подключение библиотек -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <style>
+        /* ОБЩИЕ СТИЛИ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+            font-weight: 300;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)),
+                url('https://i.pinimg.com/736x/9c/a0/6e/9ca06ec730ecc8e5bc7715f02383b5bf.jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            padding: 40px 0 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(2px);
+        }
+        
+        .site-title {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            color: #cccccc;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .main-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+            padding: 8px;
+            background-color: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 4px;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #aaaaaa;
+            font-size: 0.9rem;
+            padding: 12px 16px;
+            margin: 0 2px;
+            font-weight: 300;
+            transition: all 0.2s ease;
+            position: relative;
+            border-radius: 2px;
+            text-align: center;
+            cursor: pointer;
+            flex: 1 0 auto;
+            max-width: 120px;
+        }
+        
+        .nav-link:hover {
+            color: #ffffff;
+            background-color: rgba(74, 158, 255, 0.1);
+        }
+        
+        .nav-link.active {
+            color: #ffffff;
+            background-color: rgba(74, 158, 255, 0.2);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background-color: #4a9eff;
+        }
+        
+        .page-content {
+            background-color: rgba(17, 17, 17, 0.8);
+            padding: 40px 20px;
+            border-radius: 4px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 40px;
+            animation: fadeIn 0.4s ease;
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: #ffffff;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0 30px;
+            margin-top: 40px;
+            color: #888888;
+            font-size: 0.85rem;
+            font-weight: 300;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 4px;
+            padding: 25px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ОБЩИЕ КОМПОНЕНТЫ */
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: #4a9eff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a8eef;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        
+        .btn-danger {
+            background-color: rgba(255, 75, 75, 0.2);
+            color: #ff8a8a;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888888;
+        }
+        
+        .empty-state-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+        
+        .modal-content {
+            background: #111111;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
+            width: 100%;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .hidden { display: none !important; }
+        
+        /* Стили для вишлиста */
+        .wishlist-form {
+            background-color: rgba(30, 30, 30, 0.8);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            border-left: 3px solid #4a9eff;
+        }
+        
+        .wish-item {
+            background-color: rgba(30, 30, 30, 0.8);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid #10B981;
+        }
+        
+        .wish-item:hover {
+            background-color: #2c2c2e;
+        }
+        
+        .wish-item-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #333;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .wish-item-info {
+            flex: 1;
+        }
+        
+        .wish-item-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .wish-item-amount {
+            font-size: 0.9rem;
+            color: #10B981;
+        }
+        
+        /* Модалка деталей вишлиста */
+        .wish-detail-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            background: #222;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .wish-detail-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .wish-detail-amount {
+            font-size: 1.8rem;
+            color: #10B981;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        /* Стили для мыслей (заметки) */
+        .thoughts-app {
+            background-color: #1c1c1e;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .thoughts-header {
+            background: #2c2c2e;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #38383a;
+        }
+        
+        .thoughts-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .thoughts-list {
+            padding: 10px 0;
+            min-height: 300px;
+        }
+        
+        .thought-item {
+            padding: 15px;
+            border-bottom: 1px solid #38383a;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .thought-item:hover {
+            background-color: #2c2c2e;
+        }
+        
+        .thought-item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f2f2f7;
+            margin-bottom: 4px;
+        }
+        
+        .thought-item-preview {
+            font-size: 0.9rem;
+            color: #98989d;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        
+        .thought-item-date {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 6px;
+        }
+        
+        .thought-editor {
+            padding: 20px;
+            border-top: 1px solid #38383a;
+            display: none;
+        }
+        
+        .thought-editor.active {
+            display: block;
+        }
+        
+        .thought-input, .thought-textarea {
+            width: 100%;
+            padding: 12px;
+            background: #2c2c2e;
+            border: 1px solid #38383a;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+        
+        .thought-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .editor-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .new-thought-btn {
+            background: linear-gradient(135deg, #007aff, #5856d6);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* Стили для целей (из исходника) */
+        .goals-app {
+            background-color: #1c1c1e;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .app-header {
+            background: linear-gradient(180deg, #1c1c1e 0%, #2c2c2e 100%);
+            padding: 18px 20px;
+            border-bottom: 1px solid #38383a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .app-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .app-header h1 i {
+            color: #007aff;
+            font-size: 1.3rem;
+        }
+        .app-stats {
+            color: #98989d;
+            font-size: 0.85rem;
+            background-color: #2c2c2e;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+        .goals-filter {
+            padding: 12px 15px;
+            border-bottom: 1px solid #38383a;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+        }
+        .goals-filter-btn {
+            padding: 6px 12px;
+            border-radius: 16px;
+            background-color: #2c2c2e;
+            color: #98989d;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .goals-filter-btn.active {
+            background-color: #007aff;
+            color: white;
+        }
+        .goals-list {
+            padding: 10px 0;
+            min-height: 300px;
+        }
+        .goal-item {
+            padding: 15px 18px;
+            border-bottom: 1px solid #38383a;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .goal-item:hover {
+            background-color: #2c2c2e;
+        }
+        .goal-item.selected {
+            background-color: rgba(10, 132, 255, 0.2);
+        }
+        .goal-item.completed {
+            opacity: 0.8;
+        }
+        .goal-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .goal-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .goal-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #48484a;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .goal-checkbox.checked {
+            background-color: #34c759;
+            border-color: #34c759;
+        }
+        .goal-checkbox.checked i {
+            color: white;
+            font-size: 11px;
+        }
+        .goal-item-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #f2f2f7;
+        }
+        .goal-item.completed .goal-item-title {
+            text-decoration: line-through;
+            color: #98989d;
+        }
+        .goal-preview {
+            font-size: 0.85rem;
+            color: #98989d;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            line-height: 1.4;
+            margin-left: 30px;
+        }
+        .goal-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 30px;
+            margin-top: 4px;
+        }
+        .goal-priority {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .priority-high {
+            background-color: #ff3b30;
+            color: white;
+        }
+        .priority-medium {
+            background-color: #ff9500;
+            color: white;
+        }
+        .priority-low {
+            background-color: #34c759;
+            color: white;
+        }
+        .goal-date {
+            font-size: 0.75rem;
+            color: #98989d;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .goal-progress-container {
+            width: 80px;
+            height: 5px;
+            background-color: #3a3a3c;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-left: 30px;
+            margin-top: 6px;
+        }
+        .goal-progress-bar {
+            height: 100%;
+            background-color: #007aff;
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+        .goal-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .goal-percentage {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #007aff;
+            min-width: 35px;
+            text-align: right;
+        }
+        .goal-editor {
+            padding: 20px;
+            display: none;
+        }
+        .goal-editor.active {
+            display: block;
+        }
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .editor-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #f2f2f7;
+        }
+        .editor-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .goal-input, .goal-textarea, .goal-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #38383a;
+            border-radius: 10px;
+            font-size: 1rem;
+            background-color: #2c2c2e;
+            color: #f2f2f7;
+        }
+        .goal-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .goal-form-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .goal-form-row .form-group {
+            flex: 1;
+        }
+        .progress-input-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .progress-slider {
+            flex: 1;
+            height: 6px;
+            -webkit-appearance: none;
+            background: #3a3a3c;
+            border-radius: 3px;
+            outline: none;
+        }
+        .progress-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #007aff;
+            cursor: pointer;
+        }
+        .progress-value {
+            font-weight: 600;
+            color: #007aff;
+            min-width: 35px;
+            text-align: center;
+        }
+        .new-goal-container {
+            padding: 20px;
+            border-top: 1px solid #38383a;
+        }
+        .new-goal-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            background: linear-gradient(135deg, #007aff, #5856d6);
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+        }
+        .goals-empty-state {
+            padding: 60px 15px;
+            text-align: center;
+            color: #98989d;
+        }
+        .goals-empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #48484a;
+        }
+        
+        /* Стили для привычек */
+        .habits-container {
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .tracker-nav {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 10px;
+            padding: 6px;
+        }
+        .tracker-tab {
+            flex: 1;
+            padding: 12px 8px;
+            font-size: 14px;
+            background: transparent;
+            border: none;
+            color: #aaa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tracker-tab.active {
+            background: rgba(139, 92, 246, 0.25);
+            color: #fff;
+            font-weight: 500;
+        }
+        .tracker-section {
+            display: none;
+        }
+        .tracker-section.active {
+            display: block;
+        }
+        .habits-card {
+            background: rgba(35, 35, 35, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .habits-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .habits-card-title {
+            font-size: 16px;
+            font-weight: 500;
+            flex: 1;
+            color: #fff;
+        }
+        .habits-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .habits-stat-box {
+            background: rgba(50, 50, 50, 0.7);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .habits-stat-value {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        .habits-stat-label {
+            font-size: 12px;
+            color: #aaa;
+        }
+        .habit-item {
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #8B5CF6;
+        }
+        .habit-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .habit-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(139, 92, 246, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .habit-info {
+            flex: 1;
+        }
+        .habit-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #fff;
+        }
+        .habit-desc {
+            font-size: 13px;
+            color: #aaa;
+        }
+        .habit-streak {
+            font-size: 14px;
+            color: #06B6D4;
+            font-weight: 600;
+        }
+        .day-box {
+            width: 35px;
+            height: 35px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            background: rgba(60, 60, 60, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 0 auto;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .day-box.active {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: #8B5CF6;
+        }
+        .day-box.completed {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: #10B981;
+        }
+        .habit-progress {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .habit-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10B981, #06B6D4);
+            border-radius: 2px;
+        }
+        .habits-btn {
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            width: 100%;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .habits-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        .habits-modal.active {
+            display: flex;
+        }
+        .habits-modal-content {
+            background: rgba(30, 30, 30, 0.98);
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+        .habits-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 20px;
+            background: rgba(30, 30, 30, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid #10B981;
+            display: none;
+            z-index: 1001;
+        }
+        .habits-notification.show {
+            display: block;
+        }
+        
+        /* Стили для мотивации (цитаты) */
+        .add-quote-form {
+            background-color: rgba(30, 30, 30, 0.8);
+            padding: 30px;
+            border-radius: 4px;
+            margin-bottom: 40px;
+            border-left: 3px solid #4a9eff;
+        }
+        .form-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .quote-card {
+            background-color: rgba(30, 30, 30, 0.8);
+            padding: 25px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border-top: 2px solid transparent;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .quote-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(40, 40, 40, 0.9);
+            border-top: 2px solid #4a9eff;
+        }
+        .quote-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            color: #ffffff;
+            font-style: italic;
+        }
+        .quote-author {
+            font-size: 1rem;
+            color: #4a9eff;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .quote-category {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: rgba(74, 158, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #4a9eff;
+            margin-top: 10px;
+        }
+        .quote-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .quote-card:hover .quote-actions {
+            opacity: 1;
+        }
+        .action-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            font-size: 1rem;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+        .action-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        .categories-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .category-btn {
+            padding: 8px 16px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #aaaaaa;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        .category-btn.active {
+            background-color: rgba(74, 158, 255, 0.2);
+            color: #ffffff;
+            border-color: #4a9eff;
+        }
+        
+        /* Адаптация для маленьких экранов */
+        @media (max-width: 480px) {
+            .site-title { font-size: 1.8rem; }
+            .nav-link { padding: 10px 8px; font-size: 0.8rem; max-width: none; }
+            .wish-item { padding: 12px; }
+            .goal-form-row { flex-direction: column; }
+            .editor-buttons { flex-direction: column; }
+            .form-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="site-title">Менталитет победителя</h1>
+            <p class="subtitle">Системное развитие через цели, привычки, желания и мысли</p>
+        </header>
+        
+        <nav class="main-nav">
+            <a class="nav-link" data-page="goals">Цели</a>
+            <a class="nav-link" data-page="habits">Привычки</a>
+            <a class="nav-link" data-page="wishlist">Вишлист</a>
+            <a class="nav-link" data-page="thoughts">Мысли</a>
+            <a class="nav-link active" data-page="motivation">Мотивация</a>
+        </nav>
+        
+        <!-- СТРАНИЦА ЦЕЛИ (полностью рабочая) -->
+        <main id="goals-page" class="page-content">
+            <h2 class="page-title">Мои цели</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Ставьте цели, отслеживайте прогресс и достигайте результатов.</p>
+            <div class="goals-app">
+                <div class="app-header">
+                    <h1><i class="fas fa-bullseye"></i> Цели</h1>
+                    <div class="app-stats">
+                        <span id="goalsCount">0</span> целей, <span id="completedCount">0</span> выполнено
+                    </div>
+                </div>
+                <div class="goals-filter">
+                    <button class="goals-filter-btn active" data-filter="today">На сегодня</button>
+                    <button class="goals-filter-btn" data-filter="active">Активные</button>
+                    <button class="goals-filter-btn" data-filter="all">Все цели</button>
+                </div>
+                <div class="goals-list" id="goalsList">
+                    <div class="goals-empty-state" id="goalsEmptyState">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Нет целей</h3>
+                        <p>Создайте свою первую цель</p>
+                    </div>
+                </div>
+                <div class="goal-editor" id="goalEditor">
+                    <div class="editor-header">
+                        <h2 id="editorTitle">Новая цель</h2>
+                        <div class="editor-buttons">
+                            <button class="btn btn-secondary" id="cancelGoalBtn">Отмена</button>
+                            <button class="btn btn-danger" id="deleteGoalBtn" style="display: none;">Удалить</button>
+                            <button class="btn btn-primary" id="saveGoalBtn">Сохранить</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="goalTitle" class="goal-input" placeholder="Название цели">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="goalDescription" class="goal-textarea" placeholder="Опишите свою цель..."></textarea>
+                    </div>
+                    <div class="goal-form-row">
+                        <div class="form-group">
+                            <label for="goalPriority">Приоритет</label>
+                            <select id="goalPriority" class="goal-select">
+                                <option value="high">Высокий</option>
+                                <option value="medium" selected>Средний</option>
+                                <option value="low">Низкий</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="goalDueDate">Срок</label>
+                            <input type="date" id="goalDueDate" class="goal-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Прогресс: <span id="progressValue">0</span>%</label>
+                        <div class="progress-input-container">
+                            <input type="range" min="0" max="100" value="0" class="progress-slider" id="goalProgress">
+                            <div class="progress-value" id="progressDisplay">0%</div>
+                        </div>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="goalCompleted">
+                        <label for="goalCompleted">Цель выполнена</label>
+                    </div>
+                </div>
+                <div class="new-goal-container">
+                    <button class="new-goal-btn" id="newGoalBtn">
+                        <i class="fas fa-plus-circle"></i> Новая цель
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- СТРАНИЦА ПРИВЫЧКИ (полностью рабочая) -->
+        <main id="habits-page" class="page-content">
+            <h2 class="page-title">Трекер привычек</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Формируйте полезные привычки ежедневно.</p>
+            <div class="habits-container">
+                <div class="tracker-nav">
+                    <button class="tracker-tab active" onclick="habitsApp.switchTab('dashboard')">Обзор</button>
+                    <button class="tracker-tab" onclick="habitsApp.switchTab('habits')">Привычки</button>
+                    <button class="tracker-tab" onclick="habitsApp.switchTab('stats')">Статистика</button>
+                </div>
+                <div id="habits-notification" class="habits-notification"><span id="habits-notification-text"></span></div>
+                <div id="habits-dashboard" class="tracker-section active">
+                    <div class="habits-card">
+                        <div class="habits-card-header">
+                            <div class="habits-card-title">Сегодня</div>
+                            <div id="habits-current-date"></div>
+                        </div>
+                        <div class="habits-stats-grid">
+                            <div class="habits-stat-box"><div class="habits-stat-value" id="habits-today-completed">0</div><div class="habits-stat-label">Выполнено</div></div>
+                            <div class="habits-stat-box"><div class="habits-stat-value" id="habits-current-streak">0</div><div class="habits-stat-label">Дней серия</div></div>
+                            <div class="habits-stat-box"><div class="habits-stat-value" id="habits-total-habits">0</div><div class="habits-stat-label">Привычек</div></div>
+                            <div class="habits-stat-box"><div class="habits-stat-value" id="habits-success-rate">0%</div><div class="habits-stat-label">Успешность</div></div>
+                        </div>
+                        <div class="habit-progress"><div id="habits-day-progress" class="habit-progress-fill" style="width:0%"></div></div>
+                        <div style="text-align:center"><span id="habits-day-progress-text">0%</span></div>
+                    </div>
+                    <div class="habits-card">
+                        <div class="habits-card-header">
+                            <div class="habits-card-title">Привычки на неделю</div>
+                            <div id="habits-week-progress">0%</div>
+                        </div>
+                        <div id="habits-weekly-habits"></div>
+                    </div>
+                    <button class="habits-btn" onclick="habitsApp.showModal()">+ Добавить привычку</button>
+                </div>
+                <div id="habits-habits" class="tracker-section">
+                    <div class="habits-card">
+                        <div class="habits-card-header">
+                            <div class="habits-card-title">Мои привычки</div>
+                            <div>Всего: <span id="habits-count">0</span></div>
+                        </div>
+                        <div id="habits-all-habits"></div>
+                    </div>
+                    <button class="habits-btn" onclick="habitsApp.showModal()">+ Новая привычка</button>
+                </div>
+                <div id="habits-stats" class="tracker-section">
+                    <div class="habits-card">
+                        <div class="habits-card-header"><div class="habits-card-title">Статистика</div></div>
+                        <div class="habits-stats-grid">
+                            <div class="habits-stat-box"><div class="habits-stat-value" id="habits-stats-best-streak">0</div><div class="habits-stat-label">Рекорд</div></div>
+                            <div class="habits-stat-box"><div class="habits-stat-value" id="habits-stats-total-done">0</div><div class="habits-stat-label">Всего</div></div>
+                            <div class="habits-stat-box"><div class="habits-stat-value" id="habits-stats-consistency">0%</div><div class="habits-stat-label">Постоянство</div></div>
+                            <div class="habits-stat-box"><div class="habits-stat-value" id="habits-stats-best-habit">-</div><div class="habits-stat-label">Лучшая</div></div>
+                        </div>
+                        <div class="habit-progress"><div id="habits-total-progress" class="habit-progress-fill" style="width:0%"></div></div>
+                        <div style="text-align:center"><span id="habits-total-progress-text">0%</span></div>
+                    </div>
+                    <div class="habits-card">
+                        <div class="habits-card-header"><div class="habits-card-title">Рекомендации</div></div>
+                        <div id="habits-recommendations"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="habits-modal" class="habits-modal">
+                <div class="habits-modal-content">
+                    <div class="habits-modal-header">
+                        <div class="habits-modal-title" id="habits-modal-title">Новая привычка</div>
+                        <button class="habits-modal-close" onclick="habitsApp.closeModal()">×</button>
+                    </div>
+                    <form id="habits-form" onsubmit="habitsApp.saveHabit(event)">
+                        <input type="hidden" id="habits-habit-id">
+                        <div class="habits-form-group">
+                            <label class="habits-form-label">Название</label>
+                            <input type="text" id="habits-habit-name" class="habits-form-input" required>
+                        </div>
+                        <div class="habits-form-group">
+                            <label class="habits-form-label">Описание</label>
+                            <input type="text" id="habits-habit-desc" class="habits-form-input">
+                        </div>
+                        <div class="habits-form-group">
+                            <label class="habits-form-label">Повторение</label>
+                            <div class="habits-form-radio-group">
+                                <div class="habits-form-radio"><input type="radio" name="habits-frequency" value="daily" checked> <label>Каждый день</label></div>
+                                <div class="habits-form-radio"><input type="radio" name="habits-frequency" value="weekdays"> <label>Будни</label></div>
+                                <div class="habits-form-radio"><input type="radio" name="habits-frequency" value="weekend"> <label>Выходные</label></div>
+                            </div>
+                        </div>
+                        <div class="habits-modal-actions">
+                            <button type="button" class="btn btn-secondary" onclick="habitsApp.closeModal()">Отмена</button>
+                            <button type="submit" class="btn btn-primary">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+        
+        <!-- НОВАЯ СТРАНИЦА: ВИШЛИСТ (с детальным просмотром) -->
+        <main id="wishlist-page" class="page-content">
+            <h2 class="page-title">Мой вишлист</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Добавляйте желания, указывайте цену и фото</p>
+            
+            <div class="wishlist-form">
+                <h3 class="form-title" id="wishFormTitle">Новое желание</h3>
+                <form id="wishForm">
+                    <div class="form-group">
+                        <label class="form-label">Название *</label>
+                        <input type="text" id="wishTitle" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Сумма (₽) *</label>
+                        <input type="number" id="wishAmount" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Фото</label>
+                        <input type="file" id="wishImageInput" accept="image/*" class="form-input">
+                        <div id="wishImagePreview" style="margin-top:10px; display:none;">
+                            <img src="#" alt="preview" style="max-width:100px; border-radius:8px;">
+                        </div>
+                        <input type="hidden" id="wishImageBase64">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="wishSubmitBtn">Добавить</button>
+                        <button type="button" class="btn btn-secondary" id="wishCancelEdit">Отмена</button>
+                        <input type="hidden" id="wishEditId">
+                    </div>
+                </form>
+            </div>
+            
+            <div id="wishlistContainer"></div>
+            <div class="empty-state" id="wishlistEmpty" style="display: none;">
+                <div class="empty-state-icon">🎁</div>
+                <p>Список желаний пуст</p>
+            </div>
+        </main>
+        
+        <!-- НОВАЯ СТРАНИЦА: МЫСЛИ (заметки) -->
+        <main id="thoughts-page" class="page-content">
+            <h2 class="page-title">Мои мысли</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Записывайте идеи и важные заметки</p>
+            
+            <div class="thoughts-app">
+                <div class="thoughts-header">
+                    <h2><i class="fas fa-note-sticky"></i> Заметки</h2>
+                    <span id="thoughtsCount" class="app-stats">0</span>
+                </div>
+                <div class="thoughts-list" id="thoughtsList"></div>
+                <div class="thought-editor" id="thoughtEditor">
+                    <input type="text" id="thoughtTitle" class="thought-input" placeholder="Заголовок">
+                    <textarea id="thoughtContent" class="thought-textarea" placeholder="Ваша заметка..."></textarea>
+                    <div class="editor-buttons">
+                        <button class="btn btn-secondary" id="thoughtCancelBtn">Отмена</button>
+                        <button class="btn btn-danger" id="thoughtDeleteBtn" style="display: none;">Удалить</button>
+                        <button class="btn btn-primary" id="thoughtSaveBtn">Сохранить</button>
+                    </div>
+                    <input type="hidden" id="thoughtEditId">
+                </div>
+                <button class="new-thought-btn" id="newThoughtBtn">
+                    <i class="fas fa-plus-circle"></i> Новая заметка
+                </button>
+            </div>
+        </main>
+        
+        <!-- СТРАНИЦА МОТИВАЦИЯ (цитаты, рабочая) -->
+        <main id="motivation-page" class="page-content active">
+            <h2 class="page-title">Мои цитаты</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Добавляйте и редактируйте цитаты</p>
+            
+            <div class="add-quote-form">
+                <h3 class="form-title" id="form-title">Добавить новую цитату</h3>
+                <form id="quote-form">
+                    <div class="form-group">
+                        <textarea class="form-textarea" id="quote-text" required placeholder="Текст цитаты..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" id="quote-author" required placeholder="Автор">
+                    </div>
+                    <div class="form-group">
+                        <select class="form-select" id="quote-category">
+                            <option value="Мотивация">Мотивация</option>
+                            <option value="Успех">Успех</option>
+                            <option value="Дисциплина">Дисциплина</option>
+                            <option value="Философия">Философия</option>
+                            <option value="Другое">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Добавить</button>
+                        <button type="button" class="btn btn-secondary" id="clear-form">Очистить</button>
+                        <input type="hidden" id="edit-id">
+                    </div>
+                </form>
+            </div>
+            
+            <div class="categories-filter" id="categories-filter">
+                <button class="category-btn active" data-category="all">Все цитаты</button>
+            </div>
+            <div class="quotes-container">
+                <div class="quotes-grid" id="quotes-grid"></div>
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <div class="empty-state-icon">📝</div>
+                    <p>Нет цитат</p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Менталитет победителя © 2025. Все данные хранятся в браузере.</p>
+        </footer>
+    </div>
+    
+    <!-- Модальное окно для детального просмотра желания -->
+    <div id="wishDetailModal" class="modal">
+        <div class="modal-content">
+            <div style="text-align: right;">
+                <button onclick="closeWishDetailModal()" style="background:none; border:none; color:#aaa; font-size:1.5rem;">&times;</button>
+            </div>
+            <div id="wishDetailContent"></div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary" id="wishDetailEditBtn">Редактировать</button>
+                <button class="btn btn-danger" id="wishDetailDeleteBtn">Удалить</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ================== НАВИГАЦИЯ ==================
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageContents = document.querySelectorAll('.page-content');
+            
+            function switchPage(pageId) {
+                pageContents.forEach(p => p.classList.remove('active'));
+                const target = document.getElementById(pageId + '-page');
+                if (target) target.classList.add('active');
+                
+                navLinks.forEach(l => l.classList.toggle('active', l.dataset.page === pageId));
+                localStorage.setItem('currentPage', pageId);
+                
+                // Инициализация при первом открытии
+                if (pageId === 'goals' && !window.goalsInited) { initGoalsApp(); window.goalsInited = true; }
+                if (pageId === 'habits' && !window.habitsInited) { initHabitsApp(); window.habitsInited = true; }
+                if (pageId === 'wishlist' && !window.wishlistInited) { initWishlistApp(); window.wishlistInited = true; }
+                if (pageId === 'thoughts' && !window.thoughtsInited) { initThoughtsApp(); window.thoughtsInited = true; }
+                if (pageId === 'motivation' && !window.motivationInited) { initMotivationApp(); window.motivationInited = true; }
+            }
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchPage(link.dataset.page);
+                });
+            });
+            
+            const saved = localStorage.getItem('currentPage') || 'motivation';
+            switchPage(saved);
+        });
+        
+        // ================== ВИШЛИСТ ==================
+        let wishes = [];
+        let currentWishId = null;
+        
+        function initWishlistApp() {
+            const STORAGE_KEY = 'wishlist_items';
+            wishes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            let editId = null;
+            
+            const form = document.getElementById('wishForm');
+            const titleInput = document.getElementById('wishTitle');
+            const amountInput = document.getElementById('wishAmount');
+            const imageInput = document.getElementById('wishImageInput');
+            const imageBase64 = document.getElementById('wishImageBase64');
+            const previewDiv = document.getElementById('wishImagePreview');
+            const previewImg = previewDiv.querySelector('img');
+            const submitBtn = document.getElementById('wishSubmitBtn');
+            const cancelBtn = document.getElementById('wishCancelEdit');
+            const editIdInput = document.getElementById('wishEditId');
+            const container = document.getElementById('wishlistContainer');
+            const emptyState = document.getElementById('wishlistEmpty');
+            
+            imageInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        imageBase64.value = ev.target.result;
+                        previewImg.src = ev.target.result;
+                        previewDiv.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    previewDiv.style.display = 'none';
+                    imageBase64.value = '';
+                }
+            });
+            
+            function resetForm() {
+                form.reset();
+                previewDiv.style.display = 'none';
+                imageBase64.value = '';
+                editId = null;
+                editIdInput.value = '';
+                submitBtn.textContent = 'Добавить';
+                document.getElementById('wishFormTitle').textContent = 'Новое желание';
+            }
+            
+            cancelBtn.addEventListener('click', resetForm);
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const title = titleInput.value.trim();
+                const amount = parseFloat(amountInput.value);
+                if (!title || isNaN(amount) || amount <= 0) return alert('Заполните корректно');
+                
+                const wish = {
+                    id: editId || Date.now(),
+                    title,
+                    amount,
+                    image: imageBase64.value || null,
+                    createdAt: new Date().toISOString()
+                };
+                
+                if (editId) {
+                    const idx = wishes.findIndex(w => w.id === editId);
+                    if (idx !== -1) wishes[idx] = wish;
+                } else {
+                    wishes.unshift(wish);
+                }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+                resetForm();
+                renderList();
+            });
+            
+            function renderList() {
+                if (wishes.length === 0) {
+                    container.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+                emptyState.style.display = 'none';
+                let html = '';
+                wishes.forEach(w => {
+                    html += `
+                        <div class="wish-item" onclick="showWishDetail(${w.id})">
+                            <div class="wish-item-image">
+                                ${w.image ? `<img src="${w.image}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">` : '📷'}
+                            </div>
+                            <div class="wish-item-info">
+                                <div class="wish-item-title">${escapeHtml(w.title)}</div>
+                                <div class="wish-item-amount">${w.amount.toLocaleString()} ₽</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+            
+            window.showWishDetail = function(id) {
+                const wish = wishes.find(w => w.id === id);
+                if (!wish) return;
+                currentWishId = id;
+                const modal = document.getElementById('wishDetailModal');
+                const content = document.getElementById('wishDetailContent');
+                content.innerHTML = `
+                    ${wish.image ? `<img src="${wish.image}" class="wish-detail-image">` : '<div style="background:#333; height:150px; display:flex; align-items:center; justify-content:center; border-radius:12px;">📷 Нет фото</div>'}
+                    <div class="wish-detail-title">${escapeHtml(wish.title)}</div>
+                    <div class="wish-detail-amount">${wish.amount.toLocaleString()} ₽</div>
+                `;
+                modal.style.display = 'flex';
+            };
+            
+            window.closeWishDetailModal = function() {
+                document.getElementById('wishDetailModal').style.display = 'none';
+            };
+            
+            document.getElementById('wishDetailEditBtn').addEventListener('click', function() {
+                const wish = wishes.find(w => w.id === currentWishId);
+                if (!wish) return;
+                editId = wish.id;
+                editIdInput.value = wish.id;
+                titleInput.value = wish.title;
+                amountInput.value = wish.amount;
+                if (wish.image) {
+                    imageBase64.value = wish.image;
+                    previewImg.src = wish.image;
+                    previewDiv.style.display = 'block';
+                }
+                submitBtn.textContent = 'Сохранить';
+                document.getElementById('wishFormTitle').textContent = 'Редактировать желание';
+                closeWishDetailModal();
+            });
+            
+            document.getElementById('wishDetailDeleteBtn').addEventListener('click', function() {
+                if (confirm('Удалить желание?')) {
+                    wishes = wishes.filter(w => w.id !== currentWishId);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+                    if (editId === currentWishId) resetForm();
+                    closeWishDetailModal();
+                    renderList();
+                }
+            });
+            
+            function escapeHtml(unsafe) {
+                return unsafe.replace(/[&<>"]/g, function(m) {
+                    if(m === '&') return '&amp;'; if(m === '<') return '&lt;'; if(m === '>') return '&gt;'; if(m === '"') return '&quot;';
+                    return m;
+                });
+            }
+            
+            renderList();
+        }
+        
+        // ================== МЫСЛИ ==================
+        function initThoughtsApp() {
+            const STORAGE_KEY = 'thoughts_notes';
+            let thoughts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            let editId = null;
+            
+            const listEl = document.getElementById('thoughtsList');
+            const editor = document.getElementById('thoughtEditor');
+            const titleInput = document.getElementById('thoughtTitle');
+            const contentInput = document.getElementById('thoughtContent');
+            const saveBtn = document.getElementById('thoughtSaveBtn');
+            const cancelBtn = document.getElementById('thoughtCancelBtn');
+            const deleteBtn = document.getElementById('thoughtDeleteBtn');
+            const newBtn = document.getElementById('newThoughtBtn');
+            const editIdInput = document.getElementById('thoughtEditId');
+            const countSpan = document.getElementById('thoughtsCount');
+            
+            function render() {
+                if (thoughts.length === 0) {
+                    listEl.innerHTML = '<div class="empty-state"><i class="fas fa-note-sticky empty-state-icon"></i><p>Нет заметок</p></div>';
+                    countSpan.textContent = '0';
+                    return;
+                }
+                thoughts.sort((a,b) => new Date(b.updatedAt || b.createdAt) - new Date(a.updatedAt || a.createdAt));
+                let html = '';
+                thoughts.forEach(t => {
+                    const date = new Date(t.updatedAt || t.createdAt).toLocaleDateString('ru-RU', {day:'numeric', month:'short'});
+                    const preview = (t.content || '').substring(0, 60) + (t.content?.length > 60 ? '…' : '');
+                    html += `
+                        <div class="thought-item" data-id="${t.id}">
+                            <div class="thought-item-title">${escapeHtml(t.title) || 'Без заголовка'}</div>
+                            <div class="thought-item-preview">${escapeHtml(preview)}</div>
+                            <div class="thought-item-date">${date}</div>
+                        </div>
+                    `;
+                });
+                listEl.innerHTML = html;
+                countSpan.textContent = thoughts.length;
+                
+                document.querySelectorAll('.thought-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const id = parseInt(item.dataset.id);
+                        const thought = thoughts.find(t => t.id === id);
+                        if (thought) {
+                            editId = thought.id;
+                            editIdInput.value = thought.id;
+                            titleInput.value = thought.title || '';
+                            contentInput.value = thought.content || '';
+                            editor.classList.add('active');
+                            deleteBtn.style.display = 'inline-block';
+                        }
+                    });
+                });
+            }
+            
+            function resetEditor() {
+                editId = null;
+                editIdInput.value = '';
+                titleInput.value = '';
+                contentInput.value = '';
+                editor.classList.remove('active');
+                deleteBtn.style.display = 'none';
+            }
+            
+            saveBtn.addEventListener('click', () => {
+                const title = titleInput.value.trim();
+                const content = contentInput.value.trim();
+                if (!title && !content) return alert('Заполните заголовок или текст');
+                const now = new Date().toISOString();
+                if (editId) {
+                    const idx = thoughts.findIndex(t => t.id === editId);
+                    if (idx !== -1) {
+                        thoughts[idx] = { ...thoughts[idx], title, content, updatedAt: now };
+                    }
+                } else {
+                    thoughts.unshift({
+                        id: Date.now(),
+                        title: title || 'Без названия',
+                        content,
+                        createdAt: now,
+                        updatedAt: now
+                    });
+                }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(thoughts));
+                resetEditor();
+                render();
+            });
+            
+            cancelBtn.addEventListener('click', resetEditor);
+            
+            deleteBtn.addEventListener('click', () => {
+                if (!editId) return;
+                if (confirm('Удалить заметку?')) {
+                    thoughts = thoughts.filter(t => t.id !== editId);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(thoughts));
+                    resetEditor();
+                    render();
+                }
+            });
+            
+            newBtn.addEventListener('click', () => {
+                resetEditor();
+                editor.classList.add('active');
+                deleteBtn.style.display = 'none';
+            });
+            
+            function escapeHtml(unsafe) {
+                if (!unsafe) return '';
+                return unsafe.replace(/[&<>"]/g, function(m) {
+                    if(m === '&') return '&amp;'; if(m === '<') return '&lt;'; if(m === '>') return '&gt;'; if(m === '"') return '&quot;';
+                    return m;
+                });
+            }
+            
+            render();
+        }
+        
+        // ================== ЦЕЛИ (полный код из исходника) ==================
+        function initGoalsApp() {
+            const goalsList = document.getElementById('goalsList');
+            const goalEditor = document.getElementById('goalEditor');
+            const editorTitle = document.getElementById('editorTitle');
+            const goalTitleInput = document.getElementById('goalTitle');
+            const goalDescriptionInput = document.getElementById('goalDescription');
+            const goalPriorityInput = document.getElementById('goalPriority');
+            const goalDueDateInput = document.getElementById('goalDueDate');
+            const goalProgressInput = document.getElementById('goalProgress');
+            const progressValue = document.getElementById('progressValue');
+            const progressDisplay = document.getElementById('progressDisplay');
+            const goalCompletedInput = document.getElementById('goalCompleted');
+            const saveBtn = document.getElementById('saveGoalBtn');
+            const cancelBtn = document.getElementById('cancelGoalBtn');
+            const deleteBtn = document.getElementById('deleteGoalBtn');
+            const newGoalBtn = document.getElementById('newGoalBtn');
+            const goalsCount = document.getElementById('goalsCount');
+            const completedCount = document.getElementById('completedCount');
+            const emptyState = document.getElementById('goalsEmptyState');
+            const filterButtons = document.querySelectorAll('.goals-filter-btn');
+            
+            let currentGoalIndex = null;
+            let goals = [];
+            let currentFilter = 'today';
+            
+            function loadGoals() {
+                const saved = localStorage.getItem('iphoneGoals');
+                if (saved) {
+                    goals = JSON.parse(saved);
+                } else {
+                    const today = new Date();
+                    const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate()+1);
+                    const nextWeek = new Date(today); nextWeek.setDate(nextWeek.getDate()+7);
+                    goals = [
+                        { title: 'Изучить Python', description: 'Создать веб-приложение', priority: 'high', dueDate: formatDate(nextWeek), progress: 30, completed: false, createdAt: new Date().toISOString() },
+                        { title: 'Прочитать 12 книг', description: 'По книге в месяц', priority: 'medium', dueDate: formatDate(new Date(today.getFullYear(),11,31)), progress: 50, completed: false, createdAt: new Date(Date.now()-86400000).toISOString() },
+                        { title: 'Пробежать марафон', description: '42.2 км', priority: 'high', dueDate: formatDate(new Date(today.getFullYear(),5,15)), progress: 20, completed: false, createdAt: new Date(Date.now()-172800000).toISOString() }
+                    ];
+                    saveGoals();
+                }
+                renderGoalsList();
+            }
+            
+            function saveGoals() {
+                localStorage.setItem('iphoneGoals', JSON.stringify(goals));
+                renderGoalsList();
+            }
+            
+            function formatDate(date) {
+                if (!date) return '';
+                const d = new Date(date);
+                return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+            }
+            
+            function formatDisplayDate(dateString) {
+                if (!dateString) return 'Без срока';
+                const date = new Date(dateString);
+                const today = new Date(); today.setHours(0,0,0,0);
+                const target = new Date(date); target.setHours(0,0,0,0);
+                const diff = Math.ceil((target - today) / (1000*60*60*24));
+                if (diff === 0) return 'Сегодня';
+                if (diff === 1) return 'Завтра';
+                if (diff === -1) return 'Вчера';
+                if (diff < 0) return `${Math.abs(diff)} дн. назад`;
+                if (diff < 30) return `Через ${diff} дн.`;
+                return date.toLocaleDateString('ru-RU', { day:'numeric', month:'short' });
+            }
+            
+            function renderGoalsList() {
+                if (!goalsList) return;
+                goalsList.innerHTML = '';
+                
+                let filtered = goals;
+                if (currentFilter === 'active') filtered = goals.filter(g => !g.completed);
+                else if (currentFilter === 'today') {
+                    const today = formatDate(new Date());
+                    filtered = goals.filter(g => g.dueDate === today);
+                }
+                
+                const total = goals.length;
+                const completed = goals.filter(g => g.completed).length;
+                if (goalsCount) goalsCount.textContent = total;
+                if (completedCount) completedCount.textContent = completed;
+                
+                if (filtered.length === 0) {
+                    emptyState.style.display = 'block';
+                    if (currentFilter === 'today') emptyState.innerHTML = '<i class="fas fa-calendar-day"></i><h3>Нет целей на сегодня</h3>';
+                    else if (currentFilter === 'active') emptyState.innerHTML = '<i class="fas fa-bullseye"></i><h3>Нет активных целей</h3>';
+                    else emptyState.innerHTML = '<i class="fas fa-bullseye"></i><h3>Нет целей</h3>';
+                    return;
+                }
+                emptyState.style.display = 'none';
+                
+                filtered.sort((a,b) => {
+                    if (a.completed !== b.completed) return a.completed ? 1 : -1;
+                    const prio = { high:1, medium:2, low:3 };
+                    return prio[a.priority] - prio[b.priority];
+                });
+                
+                filtered.forEach(goal => {
+                    const originalIdx = goals.indexOf(goal);
+                    const div = document.createElement('div');
+                    div.className = 'goal-item' + (originalIdx === currentGoalIndex ? ' selected' : '') + (goal.completed ? ' completed' : '');
+                    
+                    const due = goal.dueDate ? formatDisplayDate(goal.dueDate) : 'Без срока';
+                    const preview = (goal.description || '').replace(/\n/g,' ').substring(0,80) + (goal.description?.length>80?'…':'');
+                    
+                    div.innerHTML = `
+                        <div class="goal-content">
+                            <div class="goal-title-row">
+                                <div class="goal-checkbox ${goal.completed?'checked':''}">${goal.completed?'<i class="fas fa-check"></i>':''}</div>
+                                <div class="goal-item-title">${escapeHtml(goal.title)}</div>
+                            </div>
+                            ${preview?`<div class="goal-preview">${escapeHtml(preview)}</div>`:''}
+                            <div class="goal-meta">
+                                <div class="goal-priority priority-${goal.priority}">${goal.priority==='high'?'Высокий':goal.priority==='medium'?'Средний':'Низкий'}</div>
+                                <div class="goal-date"><i class="far fa-calendar"></i> ${due}</div>
+                            </div>
+                            <div style="display:flex; align-items:center;">
+                                <div class="goal-progress-container"><div class="goal-progress-bar" style="width:${goal.progress}%"></div></div>
+                                <div class="goal-progress-text">${goal.progress}%</div>
+                            </div>
+                        </div>
+                        <div class="goal-right"><div class="goal-percentage">${goal.progress}%</div><i class="fas fa-chevron-right"></i></div>
+                    `;
+                    
+                    div.addEventListener('click', (e) => {
+                        if (!e.target.closest('.goal-checkbox')) selectGoal(originalIdx);
+                    });
+                    const cb = div.querySelector('.goal-checkbox');
+                    cb.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleGoalCompletion(originalIdx);
+                    });
+                    goalsList.appendChild(div);
+                });
+            }
+            
+            function toggleGoalCompletion(index) {
+                goals[index].completed = !goals[index].completed;
+                if (goals[index].completed) goals[index].progress = 100;
+                saveGoals();
+                if (currentGoalIndex === index) {
+                    goalCompletedInput.checked = goals[index].completed;
+                    goalProgressInput.value = goals[index].progress;
+                    progressValue.textContent = goals[index].progress;
+                    progressDisplay.textContent = goals[index].progress+'%';
+                }
+            }
+            
+            function selectGoal(index) {
+                currentGoalIndex = index;
+                const g = goals[index];
+                goalEditor.classList.add('active');
+                editorTitle.textContent = 'Редактировать цель';
+                goalTitleInput.value = g.title || '';
+                goalDescriptionInput.value = g.description || '';
+                goalPriorityInput.value = g.priority || 'medium';
+                goalDueDateInput.value = g.dueDate || '';
+                goalProgressInput.value = g.progress || 0;
+                progressValue.textContent = g.progress || 0;
+                progressDisplay.textContent = (g.progress||0)+'%';
+                goalCompletedInput.checked = g.completed || false;
+                deleteBtn.style.display = 'inline-block';
+                renderGoalsList();
+            }
+            
+            function createNewGoal() {
+                currentGoalIndex = null;
+                goalEditor.classList.add('active');
+                editorTitle.textContent = 'Новая цель';
+                goalTitleInput.value = '';
+                goalDescriptionInput.value = '';
+                goalPriorityInput.value = 'medium';
+                goalDueDateInput.value = formatDate(new Date());
+                goalProgressInput.value = 0;
+                progressValue.textContent = '0';
+                progressDisplay.textContent = '0%';
+                goalCompletedInput.checked = false;
+                deleteBtn.style.display = 'none';
+                goalTitleInput.focus();
+                renderGoalsList();
+            }
+            
+            function saveGoal() {
+                const title = goalTitleInput.value.trim();
+                if (!title) { alert('Введите название'); return; }
+                const goal = {
+                    title,
+                    description: goalDescriptionInput.value.trim(),
+                    priority: goalPriorityInput.value,
+                    dueDate: goalDueDateInput.value,
+                    progress: goalCompletedInput.checked ? 100 : parseInt(goalProgressInput.value),
+                    completed: goalCompletedInput.checked,
+                    createdAt: currentGoalIndex!==null ? goals[currentGoalIndex].createdAt : new Date().toISOString()
+                };
+                if (currentGoalIndex !== null) goals[currentGoalIndex] = goal;
+                else goals.push(goal);
+                saveGoals();
+                cancelEdit();
+            }
+            
+            function deleteGoal() {
+                if (currentGoalIndex===null) return;
+                if (confirm('Удалить цель?')) {
+                    goals.splice(currentGoalIndex,1);
+                    saveGoals();
+                    cancelEdit();
+                }
+            }
+            
+            function cancelEdit() {
+                goalEditor.classList.remove('active');
+                currentGoalIndex = null;
+                renderGoalsList();
+            }
+            
+            function updateProgressDisplay() {
+                const v = goalProgressInput.value;
+                progressValue.textContent = v;
+                progressDisplay.textContent = v+'%';
+            }
+            
+            function applyFilter(filter) {
+                currentFilter = filter;
+                filterButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === filter));
+                renderGoalsList();
+            }
+            
+            saveBtn.addEventListener('click', saveGoal);
+            cancelBtn.addEventListener('click', cancelEdit);
+            deleteBtn.addEventListener('click', deleteGoal);
+            newGoalBtn.addEventListener('click', createNewGoal);
+            goalProgressInput.addEventListener('input', updateProgressDisplay);
+            filterButtons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+            
+            function escapeHtml(unsafe) {
+                return unsafe.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
+            }
+            
+            loadGoals();
+        }
+        
+        // ================== ПРИВЫЧКИ (полный код из исходника) ==================
+        function initHabitsApp() {
+            window.habitsApp = {
+                habits: [],
+                currentTab: 'dashboard',
+                init() {
+                    this.updateDate();
+                    this.loadHabits();
+                    this.renderDashboard();
+                },
+                updateDate() {
+                    const el = document.getElementById('habits-current-date');
+                    if (el) el.textContent = new Date().toLocaleDateString('ru-RU', {day:'numeric', month:'short'});
+                },
+                loadHabits() {
+                    const saved = localStorage.getItem('habits_data');
+                    if (saved) this.habits = JSON.parse(saved);
+                    else {
+                        this.habits = [
+                            { id:1, name:'Ранний подъем', description:'6:30', frequency:'daily', progress:[true,true,true,true,false,false,false], streak:5, total:25 },
+                            { id:2, name:'Зарядка', description:'15 мин', frequency:'daily', progress:[true,true,false,true,false,false,false], streak:3, total:12 },
+                            { id:3, name:'Чтение', description:'30 мин', frequency:'daily', progress:[true,false,true,false,true,false,false], streak:2, total:8 }
+                        ];
+                        this.saveHabits();
+                    }
+                    this.updateStats();
+                },
+                saveHabits() {
+                    localStorage.setItem('habits_data', JSON.stringify(this.habits));
+                },
+                switchTab(tab) {
+                    document.querySelectorAll('.tracker-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tracker-section').forEach(s => s.classList.remove('active'));
+                    document.getElementById('habits-'+tab).classList.add('active');
+                    document.querySelector(`.tracker-tab[onclick="habitsApp.switchTab('${tab}')"]`).classList.add('active');
+                    this.currentTab = tab;
+                    if (tab==='dashboard') this.renderDashboard();
+                    if (tab==='habits') this.renderAllHabits();
+                    if (tab==='stats') this.renderStats();
+                },
+                renderDashboard() {
+                    this.updateStats();
+                    this.renderWeeklyHabits();
+                },
+                renderWeeklyHabits() {
+                    const cont = document.getElementById('habits-weekly-habits');
+                    if (!cont) return;
+                    if (this.habits.length===0) { cont.innerHTML = '<div style="text-align:center; padding:30px;">Нет привычек</div>'; return; }
+                    const dayNames = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+                    const todayIdx = (new Date().getDay()+6)%7;
+                    let html = '';
+                    this.habits.forEach(h => {
+                        let completed=0, total=0;
+                        h.progress.forEach((c,i) => { if (this.isDayActive(h.frequency,i)) { total++; if (c) completed++; } });
+                        const progress = total ? Math.round(completed/total*100) : 0;
+                        const emoji = this.getHabitEmoji(h.name);
+                        html += `<div class="habit-item"><div class="habit-header"><div class="habit-icon">${emoji}</div><div class="habit-info"><div class="habit-name">${h.name}</div><div class="habit-desc">${h.description}</div></div><div class="habit-streak">${h.streak} дн.</div></div>`;
+                        html += `<div style="display:grid; grid-template-columns:repeat(7,1fr); gap:5px;">`;
+                        dayNames.forEach((d,idx) => {
+                            const active = this.isDayActive(h.frequency, idx);
+                            const completed = h.progress[idx];
+                            const cls = `day-box ${active?'active':''} ${completed?'completed':''}`;
+                            html += `<div style="text-align:center;"><div style="font-size:11px;">${d}</div><div class="${cls}" onclick="habitsApp.toggleDay(${h.id},${idx})" style="${idx===todayIdx?'border:2px solid #06B6D4':''}">${completed?'✓':active?'○':'–'}</div></div>`;
+                        });
+                        html += `</div><div class="habit-progress"><div class="habit-progress-fill" style="width:${progress}%"></div></div><div style="font-size:13px;">Прогресс: ${completed}/${total} (${progress}%)</div></div>`;
+                    });
+                    cont.innerHTML = html;
+                },
+                isDayActive(freq, day) {
+                    if (freq==='daily') return true;
+                    if (freq==='weekdays') return day<5;
+                    if (freq==='weekend') return day>=5;
+                    return true;
+                },
+                toggleDay(id, day) {
+                    const h = this.habits.find(h => h.id===id);
+                    if (!h || !this.isDayActive(h.frequency, day)) return;
+                    h.progress[day] = !h.progress[day];
+                    if (h.progress[day]) { h.streak++; h.total++; } else h.streak = Math.max(0, h.streak-1);
+                    this.saveHabits();
+                    this.renderDashboard();
+                    this.showNotification(`Привычка "${h.name}" обновлена`);
+                },
+                renderAllHabits() {
+                    const cont = document.getElementById('habits-all-habits');
+                    const cnt = document.getElementById('habits-count');
+                    if (cnt) cnt.textContent = this.habits.length;
+                    if (!cont) return;
+                    if (this.habits.length===0) { cont.innerHTML = '<div style="padding:40px; text-align:center;">Нет привычек</div>'; return; }
+                    let html = '';
+                    this.habits.forEach(h => {
+                        let completed=0, total=0;
+                        h.progress.forEach((c,i) => { if (this.isDayActive(h.frequency,i)) { total++; if (c) completed++; } });
+                        const progress = total ? Math.round(completed/total*100) : 0;
+                        html += `<div class="habit-item"><div class="habit-header"><div class="habit-icon">${this.getHabitEmoji(h.name)}</div><div class="habit-info"><div class="habit-name">${h.name}</div><div class="habit-desc">${h.description}</div></div><div class="habit-streak">${progress}%</div></div>`;
+                        html += `<div class="habit-progress"><div class="habit-progress-fill" style="width:${progress}%"></div></div>`;
+                        html += `<div style="display:flex; gap:10px; margin-top:10px;"><button onclick="habitsApp.editHabit(${h.id})" style="flex:1; padding:8px; background:rgba(139,92,246,0.2); border:none; border-radius:8px; color:white;">Изменить</button><button onclick="habitsApp.deleteHabit(${h.id})" style="flex:1; padding:8px; background:rgba(239,68,68,0.2); border:none; border-radius:8px; color:#EF4444;">Удалить</button></div></div>`;
+                    });
+                    cont.innerHTML = html;
+                },
+                showModal(id) {
+                    const modal = document.getElementById('habits-modal');
+                    document.getElementById('habits-modal-title').textContent = id ? 'Изменить привычку' : 'Новая привычка';
+                    if (id) {
+                        const h = this.habits.find(h => h.id===id);
+                        if (h) {
+                            document.getElementById('habits-habit-id').value = h.id;
+                            document.getElementById('habits-habit-name').value = h.name;
+                            document.getElementById('habits-habit-desc').value = h.description;
+                            document.querySelector(`input[name="habits-frequency"][value="${h.frequency}"]`).checked = true;
+                        }
+                    } else {
+                        document.getElementById('habits-form').reset();
+                        document.getElementById('habits-habit-id').value = '';
+                    }
+                    modal.classList.add('active');
+                },
+                closeModal() {
+                    document.getElementById('habits-modal').classList.remove('active');
+                },
+                saveHabit(e) {
+                    e.preventDefault();
+                    const id = document.getElementById('habits-habit-id').value;
+                    const name = document.getElementById('habits-habit-name').value.trim();
+                    const desc = document.getElementById('habits-habit-desc').value.trim();
+                    const freq = document.querySelector('input[name="habits-frequency"]:checked').value;
+                    if (!name) return this.showNotification('Введите название','warning');
+                    if (id) {
+                        const idx = this.habits.findIndex(h => h.id === parseInt(id));
+                        if (idx!==-1) { this.habits[idx].name=name; this.habits[idx].description=desc; this.habits[idx].frequency=freq; }
+                    } else {
+                        this.habits.push({ id:Date.now(), name, description:desc, frequency:freq, progress:new Array(7).fill(false), streak:0, total:0 });
+                    }
+                    this.saveHabits();
+                    this.closeModal();
+                    if (this.currentTab==='dashboard') this.renderDashboard();
+                    else if (this.currentTab==='habits') this.renderAllHabits();
+                    this.showNotification(`Привычка сохранена`);
+                },
+                editHabit(id) { this.showModal(id); },
+                deleteHabit(id) {
+                    if (confirm('Удалить привычку?')) {
+                        this.habits = this.habits.filter(h => h.id!==id);
+                        this.saveHabits();
+                        if (this.currentTab==='dashboard') this.renderDashboard();
+                        else if (this.currentTab==='habits') this.renderAllHabits();
+                        else if (this.currentTab==='stats') this.renderStats();
+                        this.showNotification('Привычка удалена');
+                    }
+                },
+                updateStats() {
+                    const total = this.habits.length;
+                    const todayIdx = (new Date().getDay()+6)%7;
+                    let todayCompleted=0, todayTotal=0;
+                    this.habits.forEach(h => { if (this.isDayActive(h.frequency,todayIdx)) { todayTotal++; if (h.progress[todayIdx]) todayCompleted++; } });
+                    let bestStreak=0, totalCompletions=0, weekCompleted=0, weekTotal=0;
+                    this.habits.forEach(h => {
+                        bestStreak = Math.max(bestStreak, h.streak);
+                        totalCompletions += h.total;
+                        h.progress.forEach((c,i) => { if (this.isDayActive(h.frequency,i)) { weekTotal++; if (c) weekCompleted++; } });
+                    });
+                    const weekProg = weekTotal ? Math.round(weekCompleted/weekTotal*100) : 0;
+                    const successRate = total ? Math.round(totalCompletions/(total*7)*100) : 0;
+                    const todayProg = todayTotal ? Math.round(todayCompleted/todayTotal*100) : 0;
+                    
+                    document.getElementById('habits-today-completed').textContent = todayCompleted;
+                    document.getElementById('habits-current-streak').textContent = bestStreak;
+                    document.getElementById('habits-total-habits').textContent = total;
+                    document.getElementById('habits-success-rate').textContent = successRate+'%';
+                    document.getElementById('habits-day-progress-text').textContent = todayProg+'%';
+                    document.getElementById('habits-day-progress').style.width = todayProg+'%';
+                    document.getElementById('habits-week-progress').textContent = weekProg+'%';
+                },
+                renderStats() {
+                    let bestStreak=0, totalCompletions=0, bestHabitName='-', totalDays=0, completedDays=0;
+                    this.habits.forEach(h => {
+                        bestStreak = Math.max(bestStreak, h.streak);
+                        totalCompletions += h.total;
+                        if (h.streak === bestStreak) bestHabitName = h.name.length>10 ? h.name.substring(0,10)+'…' : h.name;
+                        h.progress.forEach(c => { totalDays++; if (c) completedDays++; });
+                    });
+                    const consistency = totalDays ? Math.round(completedDays/totalDays*100) : 0;
+                    document.getElementById('habits-stats-best-streak').textContent = bestStreak;
+                    document.getElementById('habits-stats-total-done').textContent = totalCompletions;
+                    document.getElementById('habits-stats-consistency').textContent = consistency+'%';
+                    document.getElementById('habits-stats-best-habit').textContent = bestHabitName;
+                    document.getElementById('habits-total-progress-text').textContent = consistency+'%';
+                    document.getElementById('habits-total-progress').style.width = consistency+'%';
+                    
+                    const rec = document.getElementById('habits-recommendations');
+                    if (this.habits.length===0) rec.innerHTML = '<p>🎯 Добавьте первую привычку</p>';
+                    else if (consistency<30) rec.innerHTML = '<p>🎯 Сосредоточьтесь на 1-2 привычках</p>';
+                    else if (consistency<70) rec.innerHTML = '<p>🎯 Хороший прогресс! Продолжайте</p>';
+                    else rec.innerHTML = '<p>🎯 Отличные результаты!</p>';
+                },
+                showNotification(msg) {
+                    const n = document.getElementById('habits-notification');
+                    document.getElementById('habits-notification-text').textContent = msg;
+                    n.classList.add('show');
+                    setTimeout(() => n.classList.remove('show'), 2000);
+                },
+                getHabitEmoji(name) {
+                    const n = name.toLowerCase();
+                    if (n.includes('подъем')) return '🌅'; if (n.includes('зарядка')) return '💪'; if (n.includes('бег')) return '🏃'; if (n.includes('чтение')) return '📚'; if (n.includes('вода')) return '💧'; if (n.includes('сон')) return '😴'; if (n.includes('медитац')) return '🧘'; return '✅';
+                }
+            };
+            window.habitsApp.init();
+        }
+        
+        // ================== МОТИВАЦИЯ (цитаты) ==================
+        function initMotivationApp() {
+            class QuoteManager {
+                constructor() {
+                    this.quotes = JSON.parse(localStorage.getItem('motivationQuotes')) || [];
+                    this.currentCategory = 'all';
+                    this.editingId = null;
+                    this.init();
+                }
+                init() {
+                    this.renderCategories();
+                    this.renderQuotes();
+                    this.setupEvents();
+                    if (this.quotes.length===0) this.addExamples();
+                }
+                addExamples() {
+                    this.quotes = [
+                        { id:Date.now()+1, text:'Не говори, что у тебя недостаточно времени. У тебя ровно столько же часов в сутках, сколько было дано Микеланджело...', author:'Марк Аврелий', category:'Философия' },
+                        { id:Date.now()+2, text:'Если что-то достаточно важно, ты сделаешь это, даже если шансы не в твою пользу.', author:'Илон Маск', category:'Успех' },
+                        { id:Date.now()+3, text:'Победа — это еще не все, важно постоянное стремление к ней.', author:'Винс Ломбарди', category:'Мотивация' }
+                    ];
+                    this.save();
+                }
+                save() {
+                    localStorage.setItem('motivationQuotes', JSON.stringify(this.quotes));
+                }
+                renderCategories() {
+                    const cats = ['all', ...new Set(this.quotes.map(q=>q.category))];
+                    const html = cats.map(c => `<button class="category-btn ${c===this.currentCategory?'active':''}" data-category="${c}">${c==='all'?'Все цитаты':c}</button>`).join('');
+                    document.getElementById('categories-filter').innerHTML = html;
+                    document.querySelectorAll('.category-btn').forEach(btn => btn.addEventListener('click', (e) => {
+                        this.currentCategory = e.target.dataset.category;
+                        this.renderCategories();
+                        this.renderQuotes();
+                    }));
+                }
+                renderQuotes() {
+                    const grid = document.getElementById('quotes-grid');
+                    const empty = document.getElementById('empty-state');
+                    let filtered = this.quotes;
+                    if (this.currentCategory !== 'all') filtered = this.quotes.filter(q => q.category === this.currentCategory);
+                    if (filtered.length === 0) {
+                        grid.innerHTML = '';
+                        empty.style.display = 'block';
+                        return;
+                    }
+                    empty.style.display = 'none';
+                    grid.innerHTML = filtered.map(q => `
+                        <div class="quote-card" data-id="${q.id}">
+                            <div class="quote-actions">
+                                <button class="action-btn edit-quote">✏️</button>
+                                <button class="action-btn delete-quote">🗑️</button>
+                            </div>
+                            <div class="quote-text">"${this.escape(q.text)}"</div>
+                            <div class="quote-author">— ${this.escape(q.author)}</div>
+                            <div class="quote-category">${this.escape(q.category)}</div>
+                        </div>
+                    `).join('');
+                    
+                    document.querySelectorAll('.edit-quote').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const id = parseInt(e.target.closest('.quote-card').dataset.id);
+                            const q = this.quotes.find(q => q.id === id);
+                            if (q) {
+                                document.getElementById('quote-text').value = q.text;
+                                document.getElementById('quote-author').value = q.author;
+                                document.getElementById('quote-category').value = q.category;
+                                document.getElementById('edit-id').value = q.id;
+                                document.getElementById('form-title').textContent = 'Редактировать цитату';
+                                document.getElementById('submit-btn').textContent = 'Сохранить';
+                                this.editingId = q.id;
+                            }
+                        });
+                    });
+                    document.querySelectorAll('.delete-quote').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const id = parseInt(e.target.closest('.quote-card').dataset.id);
+                            if (confirm('Удалить?')) {
+                                this.quotes = this.quotes.filter(q => q.id !== id);
+                                this.save();
+                                this.renderCategories();
+                                this.renderQuotes();
+                            }
+                        });
+                    });
+                }
+                escape(unsafe) {
+                    return unsafe.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
+                }
+                setupEvents() {
+                    document.getElementById('quote-form').addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const text = document.getElementById('quote-text').value.trim();
+                        const author = document.getElementById('quote-author').value.trim();
+                        const cat = document.getElementById('quote-category').value;
+                        const id = document.getElementById('edit-id').value;
+                        if (!text || !author) return alert('Заполните поля');
+                        if (id) {
+                            const idx = this.quotes.findIndex(q => q.id === parseInt(id));
+                            if (idx!==-1) this.quotes[idx] = { id:parseInt(id), text, author, category:cat };
+                        } else {
+                            this.quotes.unshift({ id:Date.now(), text, author, category:cat });
+                        }
+                        this.save();
+                        document.getElementById('quote-form').reset();
+                        document.getElementById('edit-id').value = '';
+                        document.getElementById('form-title').textContent = 'Добавить новую цитату';
+                        document.getElementById('submit-btn').textContent = 'Добавить';
+                        this.renderCategories();
+                        this.renderQuotes();
+                    });
+                    document.getElementById('clear-form').addEventListener('click', () => {
+                        document.getElementById('quote-form').reset();
+                        document.getElementById('edit-id').value = '';
+                        document.getElementById('form-title').textContent = 'Добавить новую цитату';
+                        document.getElementById('submit-btn').textContent = 'Добавить';
+                    });
+                }
+            }
+            window.quoteManager = new QuoteManager();
+        }
+        
+        // Вспомогательная функция экранирования для остальных модулей
+        function escapeHtml(unsafe) {
+            if (!unsafe) return '';
+            return unsafe.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
+        }
+    </script>
+</body>
+</html>
