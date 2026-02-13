@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>Менталитет победителя | Системное развитие</title>
-    <!-- Подключение библиотек -->
+    <!-- Библиотеки -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -82,17 +82,16 @@
         .nav-link {
             text-decoration: none;
             color: #aaaaaa;
-            font-size: 0.9rem;
+            font-size: 1.5rem; /* размер иконок */
             padding: 12px 16px;
             margin: 0 2px;
-            font-weight: 300;
             transition: all 0.2s ease;
             position: relative;
             border-radius: 2px;
             text-align: center;
             cursor: pointer;
             flex: 1 0 auto;
-            max-width: 120px;
+            max-width: 80px;
         }
         
         .nav-link:hover {
@@ -230,7 +229,7 @@
             background-color: rgba(30, 30, 30, 0.8);
             padding: 20px;
             border-radius: 4px;
-            margin-bottom: 30px;
+            margin-top: 30px; /* отступ сверху */
             border-left: 3px solid #4a9eff;
         }
         
@@ -901,7 +900,7 @@
             background-color: rgba(30, 30, 30, 0.8);
             padding: 30px;
             border-radius: 4px;
-            margin-bottom: 40px;
+            margin-top: 30px; /* отступ сверху */
             border-left: 3px solid #4a9eff;
         }
         .form-title {
@@ -1027,30 +1026,127 @@
         /* Адаптация для маленьких экранов */
         @media (max-width: 480px) {
             .site-title { font-size: 1.8rem; }
-            .nav-link { padding: 10px 8px; font-size: 0.8rem; max-width: none; }
+            .nav-link { font-size: 1.3rem; padding: 10px 8px; max-width: 60px; }
             .wish-item { padding: 12px; }
             .goal-form-row { flex-direction: column; }
             .editor-buttons { flex-direction: column; }
             .form-actions { flex-direction: column; }
         }
+
+        /* Стили для экрана логина */
+        #loginOverlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease;
+        }
+        .login-box {
+            background: #111;
+            padding: 40px 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 360px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .login-box h2 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 300;
+            font-size: 2rem;
+        }
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 1rem;
+            transition: border 0.2s;
+        }
+        .login-input:focus {
+            outline: none;
+            border-color: #4a9eff;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #4a9eff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .login-btn:hover {
+            background: #3a8eef;
+        }
+        .login-error {
+            color: #ff6b6b;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        .logout-btn-container {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        #logoutBtn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #444;
+            color: #ccc;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        #logoutBtn:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
+    <!-- ЭКРАН ЛОГИНА (поверх всего) -->
+    <div id="loginOverlay">
+        <div class="login-box">
+            <h2>Вход</h2>
+            <input type="text" id="loginUsername" class="login-input" placeholder="Логин" autocomplete="off">
+            <input type="password" id="loginPassword" class="login-input" placeholder="Пароль">
+            <button class="login-btn" id="loginButton">Войти</button>
+            <div id="loginError" class="login-error"></div>
+        </div>
+    </div>
+
+    <div class="container" id="mainApp" style="display: none;">
         <header>
+            <div class="logout-btn-container">
+                <button id="logoutBtn" class="btn btn-secondary"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+            </div>
             <h1 class="site-title">Менталитет победителя</h1>
             <p class="subtitle">Системное развитие через цели, привычки, желания и мысли</p>
         </header>
         
         <nav class="main-nav">
-            <a class="nav-link" data-page="goals">Цели</a>
-            <a class="nav-link" data-page="habits">Привычки</a>
-            <a class="nav-link" data-page="wishlist">Вишлист</a>
-            <a class="nav-link" data-page="thoughts">Мысли</a>
-            <a class="nav-link active" data-page="motivation">Мотивация</a>
+            <a class="nav-link" data-page="goals" title="Цели"><i class="fas fa-bullseye"></i></a>
+            <a class="nav-link" data-page="habits" title="Привычки"><i class="fas fa-calendar-check"></i></a>
+            <a class="nav-link" data-page="wishlist" title="Вишлист"><i class="fas fa-gift"></i></a>
+            <a class="nav-link" data-page="thoughts" title="Мысли"><i class="fas fa-pencil-alt"></i></a>
+            <a class="nav-link active" data-page="motivation" title="Мотивация"><i class="fas fa-quote-right"></i></a>
         </nav>
         
-        <!-- СТРАНИЦА ЦЕЛИ (полностью рабочая) -->
+        <!-- СТРАНИЦА ЦЕЛИ -->
         <main id="goals-page" class="page-content">
             <h2 class="page-title">Мои цели</h2>
             <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Ставьте цели, отслеживайте прогресс и достигайте результатов.</p>
@@ -1122,7 +1218,7 @@
             </div>
         </main>
         
-        <!-- СТРАНИЦА ПРИВЫЧКИ (полностью рабочая) -->
+        <!-- СТРАНИЦА ПРИВЫЧКИ -->
         <main id="habits-page" class="page-content">
             <h2 class="page-title">Трекер привычек</h2>
             <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Формируйте полезные привычки ежедневно.</p>
@@ -1155,7 +1251,7 @@
                         </div>
                         <div id="habits-weekly-habits"></div>
                     </div>
-                    <button class="habits-btn" onclick="habitsApp.showModal()">+ Добавить привычку</button>
+                    <button class="habits-btn" onclick="habitsApp.showModal()"><i class="fas fa-plus"></i> Добавить привычку</button>
                 </div>
                 <div id="habits-habits" class="tracker-section">
                     <div class="habits-card">
@@ -1165,7 +1261,7 @@
                         </div>
                         <div id="habits-all-habits"></div>
                     </div>
-                    <button class="habits-btn" onclick="habitsApp.showModal()">+ Новая привычка</button>
+                    <button class="habits-btn" onclick="habitsApp.showModal()"><i class="fas fa-plus"></i> Новая привычка</button>
                 </div>
                 <div id="habits-stats" class="tracker-section">
                     <div class="habits-card">
@@ -1218,11 +1314,19 @@
             </div>
         </main>
         
-        <!-- НОВАЯ СТРАНИЦА: ВИШЛИСТ (с детальным просмотром) -->
+        <!-- СТРАНИЦА ВИШЛИСТ -->
         <main id="wishlist-page" class="page-content">
             <h2 class="page-title">Мой вишлист</h2>
             <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Добавляйте желания, указывайте цену и фото</p>
             
+            <!-- Список желаний -->
+            <div id="wishlistContainer"></div>
+            <div class="empty-state" id="wishlistEmpty" style="display: none;">
+                <div class="empty-state-icon">🎁</div>
+                <p>Список желаний пуст</p>
+            </div>
+            
+            <!-- Форма добавления (внизу) -->
             <div class="wishlist-form">
                 <h3 class="form-title" id="wishFormTitle">Новое желание</h3>
                 <form id="wishForm">
@@ -1249,15 +1353,9 @@
                     </div>
                 </form>
             </div>
-            
-            <div id="wishlistContainer"></div>
-            <div class="empty-state" id="wishlistEmpty" style="display: none;">
-                <div class="empty-state-icon">🎁</div>
-                <p>Список желаний пуст</p>
-            </div>
         </main>
         
-        <!-- НОВАЯ СТРАНИЦА: МЫСЛИ (заметки) -->
+        <!-- СТРАНИЦА МЫСЛИ -->
         <main id="thoughts-page" class="page-content">
             <h2 class="page-title">Мои мысли</h2>
             <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Записывайте идеи и важные заметки</p>
@@ -1284,11 +1382,26 @@
             </div>
         </main>
         
-        <!-- СТРАНИЦА МОТИВАЦИЯ (цитаты, рабочая) -->
+        <!-- СТРАНИЦА МОТИВАЦИЯ -->
         <main id="motivation-page" class="page-content active">
             <h2 class="page-title">Мои цитаты</h2>
             <p style="text-align: center; margin-bottom: 30px; color: #cccccc;">Добавляйте и редактируйте цитаты</p>
             
+            <!-- Фильтры по категориям -->
+            <div class="categories-filter" id="categories-filter">
+                <button class="category-btn active" data-category="all">Все цитаты</button>
+            </div>
+            
+            <!-- Список цитат -->
+            <div class="quotes-container">
+                <div class="quotes-grid" id="quotes-grid"></div>
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <div class="empty-state-icon">📝</div>
+                    <p>Нет цитат</p>
+                </div>
+            </div>
+            
+            <!-- Форма добавления (внизу) -->
             <div class="add-quote-form">
                 <h3 class="form-title" id="form-title">Добавить новую цитату</h3>
                 <form id="quote-form">
@@ -1314,17 +1427,6 @@
                     </div>
                 </form>
             </div>
-            
-            <div class="categories-filter" id="categories-filter">
-                <button class="category-btn active" data-category="all">Все цитаты</button>
-            </div>
-            <div class="quotes-container">
-                <div class="quotes-grid" id="quotes-grid"></div>
-                <div class="empty-state" id="empty-state" style="display: none;">
-                    <div class="empty-state-icon">📝</div>
-                    <p>Нет цитат</p>
-                </div>
-            </div>
         </main>
         
         <footer>
@@ -1347,6 +1449,63 @@
     </div>
     
     <script>
+        // ================== СИСТЕМА ВХОДА ==================
+        (function() {
+            const LOGIN = 'Lumos';
+            const PASSWORD = '1337';
+            const overlay = document.getElementById('loginOverlay');
+            const mainApp = document.getElementById('mainApp');
+            const loginBtn = document.getElementById('loginButton');
+            const usernameInput = document.getElementById('loginUsername');
+            const passwordInput = document.getElementById('loginPassword');
+            const errorDiv = document.getElementById('loginError');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            function checkLoginStatus() {
+                if (localStorage.getItem('loggedIn') === 'true') {
+                    overlay.style.display = 'none';
+                    mainApp.style.display = 'block';
+                } else {
+                    overlay.style.display = 'flex';
+                    mainApp.style.display = 'none';
+                }
+            }
+
+            function login() {
+                const user = usernameInput.value.trim();
+                const pass = passwordInput.value.trim();
+                if (user === LOGIN && pass === PASSWORD) {
+                    localStorage.setItem('loggedIn', 'true');
+                    errorDiv.textContent = '';
+                    overlay.style.display = 'none';
+                    mainApp.style.display = 'block';
+                } else {
+                    errorDiv.textContent = 'Неверный логин или пароль';
+                }
+            }
+
+            function logout() {
+                localStorage.removeItem('loggedIn');
+                overlay.style.display = 'flex';
+                mainApp.style.display = 'none';
+                usernameInput.value = '';
+                passwordInput.value = '';
+                errorDiv.textContent = '';
+            }
+
+            loginBtn.addEventListener('click', login);
+            logoutBtn.addEventListener('click', logout);
+
+            // enter key
+            [usernameInput, passwordInput].forEach(input => {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') login();
+                });
+            });
+
+            checkLoginStatus();
+        })();
+
         // ================== НАВИГАЦИЯ ==================
         document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.querySelectorAll('.nav-link');
@@ -1650,7 +1809,7 @@
             render();
         }
         
-        // ================== ЦЕЛИ (полный код из исходника) ==================
+        // ================== ЦЕЛИ (полный код) ==================
         function initGoalsApp() {
             const goalsList = document.getElementById('goalsList');
             const goalEditor = document.getElementById('goalEditor');
@@ -1894,7 +2053,7 @@
             loadGoals();
         }
         
-        // ================== ПРИВЫЧКИ (полный код из исходника) ==================
+        // ================== ПРИВЫЧКИ ==================
         function initHabitsApp() {
             window.habitsApp = {
                 habits: [],
@@ -2103,7 +2262,7 @@
             window.habitsApp.init();
         }
         
-        // ================== МОТИВАЦИЯ (цитаты) ==================
+        // ================== МОТИВАЦИЯ ==================
         function initMotivationApp() {
             class QuoteManager {
                 constructor() {
@@ -2223,12 +2382,6 @@
                 }
             }
             window.quoteManager = new QuoteManager();
-        }
-        
-        // Вспомогательная функция экранирования для остальных модулей
-        function escapeHtml(unsafe) {
-            if (!unsafe) return '';
-            return unsafe.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
         }
     </script>
 </body>
